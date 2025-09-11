@@ -7,6 +7,12 @@ Servidor de base de datos con Oracle Linux 8 y Oracle Database 21c.
 Acceder por SSH con el usuario `oracle`:
 
 ```shell
+ssh oracle@IP_SERVIDOR
+```
+
+o
+
+```shell
 make ssh
 ```
 

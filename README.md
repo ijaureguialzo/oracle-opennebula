@@ -38,6 +38,14 @@ user sys identified by "12345Abcde";
 
 - Cadena de conexión: `jdbc:oracle:thin:@IP_SERVIDOR:1521/ORCLPDB1`
 
+## Error: Base de datos cerrada
+
+Conectado como `sysdba`:
+
+```
+ALTER PLUGGABLE DATABASE ORCLPDB1 OPEN;
+```
+
 ## Referencias
 
 - [Database Installation Guide for Linux](https://docs.oracle.com/en/database/oracle/oracle-database/21/ladbi/preface.html)

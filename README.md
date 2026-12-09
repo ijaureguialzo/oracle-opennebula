@@ -38,14 +38,6 @@ user sys identified by "12345Abcde";
 
 - Cadena de conexión: `jdbc:oracle:thin:@IP_SERVIDOR:1521/ORCLPDB1`
 
-## Error: Base de datos cerrada
-
-Conectado como `sysdba`:
-
-```
-ALTER PLUGGABLE DATABASE ORCLPDB1 OPEN;
-```
-
 ## Referencias
 
 - [Database Installation Guide for Linux](https://docs.oracle.com/en/database/oracle/oracle-database/21/ladbi/preface.html)
@@ -55,3 +47,4 @@ ALTER PLUGGABLE DATABASE ORCLPDB1 OPEN;
 - [Automatic Startup and Shutdown](https://docs.oracle.com/en/database/oracle/oracle-database/21/ntqrf/automatic-startup-and-shutdown.html)
 - [How to autostart the ORCLCDB sample DB on Oracle Linux 8.5](https://www.mybijourney.com/how-to-autostart-the-orclcdb-sample-db-on-oracle-linux-8-5/)
 - [Oracle CDB y PDB](https://es.stackoverflow.com/a/291841)
+- [How to set Oracle Pluggable Database Automatic startup with Container](https://www.funoracleapps.com/2023/07/how-to-set-oracle-pluggable-database.html)

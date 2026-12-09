@@ -8,13 +8,18 @@
   ansible.builtin.pip:
     name: gdown
 
+- name: Crear el directorio de descarga
+  ansible.builtin.file:
+    path: "{{ RUTA_DESCARGA }}"
+    state: directory
+
 - name: Comprobar si ya se ha descargado el instalador
   ansible.builtin.stat:
-    path: "/tmp/{{ ORACLE_RPM_FILENAME }}"
+    path: "{{ RUTA_DESCARGA }}/{{ ORACLE_RPM_FILENAME }}"
   register: oracle_rpm_file
 
 - name: Descargar el instalador de Oracle
   ansible.builtin.shell: "/usr/local/bin/gdown {{ GOOGLE_DRIVE_DOWNLOAD_ID }}"
   args:
-    chdir: "/tmp"
+    chdir: "{{ RUTA_DESCARGA }}"
   when: oracle_rpm_file.stat.exists == false

@@ -6,7 +6,7 @@
 
 - name: Instalar el paquete principal
   ansible.builtin.dnf:
-    name: "/tmp/{{ ORACLE_RPM_FILENAME }}"
+    name: "{{ RUTA_DESCARGA }}/{{ ORACLE_RPM_FILENAME }}"
     state: present
 
 - name: Definir la IP real en el fichero de hosts

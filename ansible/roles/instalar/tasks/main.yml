@@ -85,11 +85,6 @@
     enabled: true
     daemon_reload: true
 
-- name: (Re)iniciar el servicio de Oracle
-  ansible.builtin.systemd_service:
-    name: oracledb_ORCLCDB-21c
-    state: restarted
-
 - name: Abrir la base de datos ORCLPDB1
   ansible.builtin.shell: |
     source ~/.bash_profile;

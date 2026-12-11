@@ -74,21 +74,22 @@
     firewall-cmd --add-port=1521/tcp --permanent
     firewall-cmd --reload
 
-- name: Parar el listener
-  ansible.builtin.shell: "source ~/.bash_profile; lsnrctl stop"
-  become_user: oracle
-
-- name: Copiar el fichero de definición del listener
+- name: Instalar el listener de Oracle como servicio en systemd
   ansible.builtin.template:
-    src: ./templates/listener.ora
-    dest: /opt/oracle/homes/OraDBHome21cEE/network/admin/listener.ora
-
-- name: Arrancar el listener
-  ansible.builtin.shell: "source ~/.bash_profile; lsnrctl start"
-  become_user: oracle
+    src: templates/oracle-listener.service.j2
+    dest: /etc/systemd/system/oracle-listener.service
+    owner: root
+    group: root
+    mode: '0644'
 
 - name: Recargar los servicios de systemd
   ansible.builtin.systemd_service:
+    daemon_reload: true
+
+- name: Habilitar el listener en el arranque
+  ansible.builtin.systemd:
+    name: oracle-listener
+    enabled: true
     daemon_reload: true
 
 - name: Habilitar el servicio de Oracle

@@ -10,6 +10,9 @@ resource "opennebula_virtual_machine" "master" {
 
   lock = local.opennebula.vm.locked ? "USE" : "UNLOCK"
 
+  sched_requirements    = "ID=0"
+  sched_ds_requirements = "ID=0"
+
   context = {
     NETWORK      = "YES"
     SET_HOSTNAME = "$NAME"

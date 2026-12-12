@@ -1,0 +1,11 @@
+---
+- name: Definir el hostname
+  ansible.builtin.hostname:
+    name: "{{ NOMBRE_HOST }}"
+
+- name: Actualizar el /etc/hosts con el hostname
+  ansible.builtin.lineinfile:
+    path: /etc/hosts
+    regexp: '^{{ inventory_hostname }}'
+    line: "{{ inventory_hostname }} {{ NOMBRE_HOST }}"
+    state: present

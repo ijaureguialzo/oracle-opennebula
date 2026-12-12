@@ -85,3 +85,5 @@ terraform/variables.tf
 private/
 
 ansible/vars/main.yml
+
+ansible/.ansible/

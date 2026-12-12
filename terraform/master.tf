@@ -47,7 +47,7 @@ resource "null_resource" "ansible_master" {
       ANSIBLE_PIPELINING=True \
       ansible-playbook \
         -i "${local.master.connection_ip}," \
-        /ansible/master-playbook.yml
+        /ansible/playbook.yml
     EOT
   }
 }

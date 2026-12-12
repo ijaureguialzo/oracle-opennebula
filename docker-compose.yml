@@ -4,7 +4,7 @@ services:
       context: ./docker
       dockerfile: Dockerfile
       args:
-        - TERRAFORM_VERSION=${TERRAFORM_VERSION}
+        - TERRAFORM_VERSION=${TERRAFORM_VERSION:-latest}
     hostname: docker-workspace
     environment:
       - TF_VAR_SSH_PUBLIC_KEY=${SSH_PUBLIC_KEY}
